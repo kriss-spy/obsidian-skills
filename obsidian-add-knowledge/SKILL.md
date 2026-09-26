@@ -11,43 +11,46 @@ description: "Reconcile new knowledge with an Obsidian vault before writing it. 
 
 ### 1. Distill the payload
 
-Identify the subject, content type, useful claims, source, and likely related concepts. If the input is a URL, extract its substantive content and retain the URL for attribution. Follow linked pages only when the landing page cannot support an accurate, useful note.
+Identify what each subject **is** (concept, product, organization, work, technique, etc.), the sense intended, the user's scope, useful claims, and source. Disambiguate terms such as “chain code” before choosing a domain. If given URLs, read their substantive content and retain each URL for attribution; follow links only when the landing pages cannot support an accurate note. Map multiple inputs to subjects before deciding whether they belong in one existing note or separate atomic notes.
 
-**Complete when:** the subject and content type are explicit, and every externally sourced claim has a source to cite.
+**Complete when:** each subject and its intended sense are explicit, and every externally sourced claim has a source to cite.
 
 ### 2. Reconcile with existing notes
 
-Search note names and contents using several distinctive terms, including aliases and broader concepts. Read the strongest candidates rather than deciding from filenames alone.
+Search note names, aliases, and contents using distinctive terms, broader concepts, and spelling or display-name variants. Inspect the strongest matches: a mention in a course note, index, or application-specific note does not necessarily own a general concept. An existing stub or section that does own it should be filled instead of duplicated.
 
 Choose one outcome:
 
 - **Update** when an existing note owns the same concept.
 - **Create** when the concept is independently useful and no existing note owns it.
+- **Already covered** when the requested knowledge is present; report the owning note without manufacturing an edit.
 - **Ask** when the input is too ambiguous to choose safely.
 
-**Complete when:** the strongest candidates have been inspected and the update-or-create decision cites that evidence.
+**Complete when:** the strongest candidates have been inspected and the outcome explains why each is or is not the owner.
+
+For **Already covered**, report the owning note and stop. For **Ask**, clarify the sense or scope before choosing a path.
 
 ### 3. Inspect the neighborhood
 
-For a new note, discover candidate locations from the vault's actual structure, navigation notes, and nearby examples. List each candidate folder and inspect the closest two or three peer notes. Derive the local filename, frontmatter, heading, source-attribution, and link conventions from those peers.
+For a new note, trace plausible subject branches through the vault's actual folders and navigation notes. Check their ancestors, list the candidate folders' contents, and read the closest two or three peer notes. Compare competing branches before settling on a path; a folder's name, a search hit, or a speculative path alone is not evidence that the neighborhood fits. Derive the local filename, frontmatter, heading, source-attribution, and link conventions from the peers.
 
 Treat a folder with a strong repeated content type as a **dedicated neighborhood**. Place the note there only when its content type matches. Prefer the vault's established taxonomy over a generic taxonomy or a fixed depth target.
 
-Choose the narrowest existing neighborhood that can also accommodate plausible sibling notes. Introduce a new category folder only when those siblings make the category useful now.
+Choose the narrowest neighborhood that owns this **kind of thing**, rather than the first place it is mentioned or used. Keep general concepts in their foundational subject area, with links from applications where useful. Introduce a category folder when identifiable sibling topics make it useful; check those siblings against the actual taxonomy. A broad root or `misce/` is a fallback only after checking for an appropriate existing or justifiable new category.
 
-**Complete when:** the proposed parent exists or its new category is justified, its contents were inspected, the payload matches the neighborhood's organizing principle, and the local note shape is explicit.
+**Complete when:** the parent exists or its new category has concrete sibling candidates, the relevant competing neighborhoods and peers were inspected, and the payload and local note shape match the chosen neighborhood.
 
 ### 4. Propose the change
 
-Before any write, present:
+Before any write, present a short proposal for each target:
 
 - The exact target path
 - Whether the operation updates or creates
 - A compact outline or patch preview
-- Why this note owns the concept and why the location fits
+- Why this note owns the concept and why this location beats the closest alternative
 - Any source attribution and useful WikiLinks
 
-Resolve every proposed WikiLink against the vault, including relative paths. Make the preview follow the local note shape unless there is a stated reason to depart from it.
+Keep the proposed note as small as the requested knowledge permits: a concise definition, the distinguishing facts or usable steps, and relevant links often suffice. Expand only when the request or neighboring notes call for it. Resolve every proposed WikiLink against the vault, including relative paths. Make the preview follow the local note shape unless there is a stated reason to depart from it.
 
 Ask for confirmation. A path or format explicitly supplied by the user still requires a preview, but not a competing location search unless it conflicts with the vault.
 
@@ -57,7 +60,7 @@ Ask for confirmation. A path or format explicitly supplied by the user still req
 
 Apply only the approved change using the vault's preferred editing tool. Preserve local frontmatter, heading, naming, and link conventions. Add source attribution for external material and link only clearly related existing notes.
 
-If approval changes the target or scope, return to the relevant earlier step rather than carrying stale assumptions forward.
+If the user points to a missed folder, corrects the subject, requests a shorter note, or changes the target or scope, revisit the affected evidence and preview before writing.
 
 **Complete when:** the approved knowledge exists once, in the approved note, without unrelated edits.
 
