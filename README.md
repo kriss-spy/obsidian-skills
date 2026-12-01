@@ -20,6 +20,7 @@ npx skills add kriss-spy/obsidian-skills --skill obsidian-basics --skill obsidia
 |-------|-------------|
 | `obsidian-add-knowledge` | Reconcile knowledge, propose small captures or new-note placement, then verify confirmed writes |
 | `obsidian-basics` | Core Obsidian operations, vault management, and note-taking workflows |
+| `obsidian-latex` | Write, format, and verify MathJax v3 LaTeX in Obsidian Markdown notes |
 | `obsidian-mcp` | MCP server integration for Obsidian |
 | `obsidian-performance` | Performance optimization and vault benchmarking |
 | `obsidian-plugman` | Manage Obsidian community plugins with the Plugman CLI: install, update, uninstall, inspect, and export |
